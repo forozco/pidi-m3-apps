@@ -19,6 +19,13 @@ Estas pantallas de ejemplo están hechas solo con los componentes del paquete, s
 
 Las 9 pantallas completas, en claro y en oscuro, están en [`docs/capturas`](docs/capturas): inicio de sesión, inicio, listado, estado vacío, detalle, formulario, formulario con error, confirmar eliminación y ajustes.
 
+**Flujo de captura de actas** (marca provisional «ID app»): bienvenida, inicio de sesión, código QR, verificar datos, instrucciones de la fotografía y captura de datos, en claro y en oscuro, en [`docs/capturas/captura-actas`](docs/capturas/captura-actas). El código está en `flutter/ejemplo_pantallas/lib/captura_actas.dart`.
+
+| Bienvenida | Código QR | Verificar datos | Captura de datos |
+|---|---|---|---|
+| ![Bienvenida](docs/capturas/captura-actas/claro/01-bienvenida.png) | ![Código QR](docs/capturas/captura-actas/claro/03-codigo-qr.png) | ![Verificar datos](docs/capturas/captura-actas/claro/04-verificar-datos.png) | ![Captura de datos](docs/capturas/captura-actas/claro/06-captura-datos.png) |
+| ![Bienvenida en modo oscuro](docs/capturas/captura-actas/oscuro/01-bienvenida.png) | ![Código QR en modo oscuro](docs/capturas/captura-actas/oscuro/03-codigo-qr.png) | ![Verificar datos en modo oscuro](docs/capturas/captura-actas/oscuro/04-verificar-datos.png) | ![Captura de datos en modo oscuro](docs/capturas/captura-actas/oscuro/06-captura-datos.png) |
+
 ---
 
 ## Las reglas de diseño que ya vienen aplicadas

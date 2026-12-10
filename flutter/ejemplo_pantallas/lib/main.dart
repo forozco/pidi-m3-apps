@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:pidi_theme/pidi_theme.dart';
 
 import 'pantallas.dart';
+import 'captura_actas.dart';
 
 void main() => runApp(const EjemploPidiApp());
 
@@ -34,6 +35,12 @@ class _Indice extends StatelessWidget {
       ('Detalle', (_) => const DetallePantalla()),
       ('Formulario', (_) => const FormularioPantalla()),
       ('Ajustes', (_) => const AjustesPantalla()),
+      ('Actas · Bienvenida', (_) => const ActaBienvenidaPantalla()),
+      ('Actas · Inicio de sesión', (_) => const ActaInicioSesionPantalla()),
+      ('Actas · Código QR', (_) => const ActaCodigoQrPantalla()),
+      ('Actas · Verificar datos', (_) => const ActaVerificarDatosPantalla()),
+      ('Actas · Instrucciones de la foto', (_) => const ActaInstruccionesFotoPantalla()),
+      ('Actas · Captura de datos', (_) => const ActaCapturaDatosPantalla()),
     ];
     return Scaffold(
       appBar: AppBar(title: const Text('Pantallas PIDI')),
