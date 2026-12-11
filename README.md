@@ -64,17 +64,19 @@ Para que la app sea accesible, el texto normal necesita un contraste de al menos
 | Texto café `#8A7660` en el botón de texto | 4.2 | Texto en café oscuro `#453B30` (10.5) |
 | Borde beige del checkbox marcado sobre blanco | 2.2 | Relleno beige con borde café `#8A7660` |
 | Borde e icono amarillo de las alertas `#C6A000` | 2.1 | Amarillo más oscuro `#907400` (3.9) |
-| Borde e icono azul de los avisos en modo oscuro `#0062B8` | 2.4 | Azul más claro `#81AAFF` (6.4) |
+| Borde e icono azul de los avisos en modo oscuro `#0062B8` | 2.4 | Azul más claro `#73A9D8` (5.8), el que definió Diseño en el maestro Dark |
 
-### 2. El modo oscuro es una propuesta
+### 2. El modo oscuro sigue el maestro Dark (propuesta)
 
-PIDI todavía no define un modo oscuro, así que se armó uno a partir de los colores PIDI y del fondo `#22222C`. En este modo, las tarjetas, los menús y las hojas son un poco más claros que el fondo, para que se distingan. **No coincide con el modo oscuro del maestro XD**, donde los contenedores son más oscuros que el fondo. Hace falta que UX decida cuál de los dos va.
+Desde la 1.4.0, el modo oscuro usa los colores del maestro XD Dark (`PIDI-M3-Maestro-Dark.xd`), que Diseño armó a partir de las paletas PIDI: fondo `#22222C`, beige oscuro `#DFC2A1` con contenido `#402D12`, contenido activo `#C2A787`, hover `#584327`, pulsado `#725A3D`, anillo de foco `#E5E2E0` y azul informativo `#73A9D8`. Sigue siendo una **propuesta pendiente de validación**: los colores de estado no existen en el arquetipo PIDI.
+
+**Un punto para que UX lo revise:** en el maestro Dark, los contenedores bajos son iguales o más oscuros que el fondo (`#1D1B1A` y `#221F1E` sobre `#22222C`). En las apps, los menús y la barra de navegación inferior usan esos contenedores, así que casi no se distinguen del fondo. Solo los contenedores altos (`#2C2928`, `#373433`) se ven más claros. La 1.3 usaba contenedores un poco más claros que el fondo; si UX prefiere eso, se puede volver.
 
 ### 3. Otros puntos
 
 - **Barra de navegación inferior:** la ficha la marca como faltante en PIDI, pero es lo normal en apps móviles y las pantallas de ejemplo la usan.
 - **Verde de éxito `#199A56`:** con texto blanco encima llega a 3.5, así que sirve para iconos, bordes y texto grande, pero no para texto normal.
-- **Colores calculados:** en [`tokens/pidi-tokens.json`](tokens/pidi-tokens.json), cada color dice si viene del XD (`"origen": "pidi"`) o si se calculó a partir de la paleta PIDI (`"origen": "derivado"`). Los derivados son los que hay que validar.
+- **Colores calculados:** en [`tokens/pidi-tokens.json`](tokens/pidi-tokens.json), cada color dice si viene del XD claro (`"origen": "pidi"`), del maestro Dark (`"origen": "xd-dark"`) o si se calculó a partir de la paleta PIDI (`"origen": "derivado"`). Los de `xd-dark` y `derivado` son los que hay que validar.
 
 ---
 

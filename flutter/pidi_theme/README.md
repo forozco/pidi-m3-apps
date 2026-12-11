@@ -14,7 +14,7 @@ dependencies:
     git:
       url: https://github.com/forozco/pidi-m3-apps.git
       path: flutter/pidi_theme
-      ref: v1.3.1
+      ref: v1.4.0
 ```
 
 ## Usar

@@ -37,20 +37,28 @@ void main() {
       expect(PidiTheme.dark.extension<PidiColors>(), PidiColors.dark);
     });
 
-    test('las superficies van de más oscura a más clara a partir del fondo', () {
+    test('superficies del maestro Dark (1.4.0)', () {
       final cs = PidiTheme.dark.colorScheme;
-      final escalera = [
-        cs.surfaceContainerLowest,
-        cs.surface,
-        cs.surfaceContainerLow,
-        cs.surfaceContainer,
-        cs.surfaceContainerHigh,
-        cs.surfaceContainerHighest,
-        cs.surfaceBright,
-      ];
+      // Tarjetas y campos sobre la página usan la superficie (#22222C).
+      expect(cs.surfaceContainerLowest, cs.surface);
+      expect(cs.surfaceContainerLow, const Color(0xFF1D1B1A));
+      expect(cs.surfaceContainer, const Color(0xFF221F1E));
+      // Los contenedores altos sí se aclaran respecto al fondo.
+      final escalera = [cs.surface, cs.surfaceContainerHigh, cs.surfaceContainerHighest, cs.surfaceBright];
       for (var i = 1; i < escalera.length; i++) {
         expect(_luz(escalera[i]), greaterThan(_luz(escalera[i - 1])), reason: 'nivel $i');
       }
+    });
+
+    test('contenido activo, estados y foco del maestro Dark', () {
+      final p = PidiColors.dark;
+      expect(p.bordeActivo, const Color(0xFFC2A787));
+      expect(p.accionHover, const Color(0xFFC2A787));
+      expect(p.accionPresionada, const Color(0xFFA78C6D));
+      expect(p.estadoHover, const Color(0xFF584327));
+      expect(p.estadoPresionado, const Color(0xFF725A3D));
+      expect(p.foco, const Color(0xFFE5E2E0));
+      expect(p.informativoBorde, const Color(0xFF73A9D8));
     });
   });
 
