@@ -1,4 +1,4 @@
-// Generado desde tokens/pidi-tokens.json v1.3.1 con tools/generar_temas.py. No editar a mano.
+// Generado desde tokens/pidi-tokens.json v1.4.0 con tools/generar_temas.py. No editar a mano.
 import 'package:material_ui/material_ui.dart';
 
 /// Familia tipográfica PIDI. Android ya la trae; en iOS y web la app debe declarar

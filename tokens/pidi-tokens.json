@@ -1,12 +1,13 @@
 {
   "$schema": "pidi-m3-tokens/1.0",
   "nombre": "PIDI Material 3",
-  "version": "1.3.1",
+  "version": "1.4.0",
   "fuente": "Maestro XD PIDI Material 3 v14 (observaciones PIDI del 8 dic 2026) y fichas del sistema de diseño.",
   "descripcion": "Tokens de diseño PIDI Material 3 para apps (Jetpack Compose y Flutter). Fuente única: los temas se generan con tools/generar_temas.py.",
   "origenes": {
     "pidi": "Definido por PIDI o por el maestro XD PIDI Material 3.",
-    "derivado": "Calculado con las reglas de tono de Material 3 sobre las paletas PIDI. Revisar con Diseño."
+    "derivado": "Calculado con las reglas de tono de Material 3 sobre las paletas PIDI. Revisar con Diseño.",
+    "xd-dark": "Definido en el maestro XD Dark (PIDI-M3-Maestro-Dark.xd): propuesta de Diseño, pendiente de validación."
   },
   "color": {
     "paletas": {
@@ -395,23 +396,23 @@
       "dark": {
         "primary": {
           "valor": "#DFC2A1",
-          "origen": "derivado"
+          "origen": "xd-dark"
         },
         "onPrimary": {
           "valor": "#402D12",
-          "origen": "derivado"
+          "origen": "xd-dark"
         },
         "primaryContainer": {
           "valor": "#584327",
-          "origen": "derivado"
+          "origen": "xd-dark"
         },
         "onPrimaryContainer": {
           "valor": "#FCDEBC",
-          "origen": "derivado"
+          "origen": "xd-dark"
         },
         "secondary": {
           "valor": "#C9C5CB",
-          "origen": "derivado"
+          "origen": "xd-dark"
         },
         "onSecondary": {
           "valor": "#322F34",
@@ -435,23 +436,23 @@
         },
         "tertiaryContainer": {
           "valor": "#4D4540",
-          "origen": "derivado"
+          "origen": "xd-dark"
         },
         "onTertiaryContainer": {
           "valor": "#EAE1DB",
           "origen": "derivado"
         },
         "error": {
-          "valor": "#FFB49F",
-          "origen": "derivado"
+          "valor": "#FFB59F",
+          "origen": "xd-dark"
         },
         "onError": {
           "valor": "#601300",
-          "origen": "derivado"
+          "origen": "xd-dark"
         },
         "errorContainer": {
           "valor": "#8E1400",
-          "origen": "derivado"
+          "origen": "xd-dark"
         },
         "onErrorContainer": {
           "valor": "#FFDBD0",
@@ -459,19 +460,19 @@
         },
         "background": {
           "valor": "#22222C",
-          "origen": "pidi"
+          "origen": "xd-dark"
         },
         "onBackground": {
           "valor": "#E5E2E0",
-          "origen": "derivado"
+          "origen": "xd-dark"
         },
         "surface": {
           "valor": "#22222C",
-          "origen": "pidi"
+          "origen": "xd-dark"
         },
         "onSurface": {
           "valor": "#E5E2E0",
-          "origen": "derivado"
+          "origen": "xd-dark"
         },
         "surfaceVariant": {
           "valor": "#40484E",
@@ -479,19 +480,19 @@
         },
         "onSurfaceVariant": {
           "valor": "#BFC8CF",
-          "origen": "derivado"
+          "origen": "xd-dark"
         },
         "outline": {
           "valor": "#8A9299",
-          "origen": "derivado"
+          "origen": "xd-dark"
         },
         "outlineVariant": {
           "valor": "#40484E",
-          "origen": "derivado"
+          "origen": "xd-dark"
         },
         "shadow": {
           "valor": "#000000",
-          "origen": "derivado"
+          "origen": "xd-dark"
         },
         "scrim": {
           "valor": "#000000",
@@ -499,11 +500,11 @@
         },
         "inverseSurface": {
           "valor": "#E5E2E0",
-          "origen": "derivado"
+          "origen": "xd-dark"
         },
         "inverseOnSurface": {
           "valor": "#32302F",
-          "origen": "derivado"
+          "origen": "xd-dark"
         },
         "inversePrimary": {
           "valor": "#725A3D",
@@ -511,7 +512,7 @@
         },
         "surfaceTint": {
           "valor": "#22222C",
-          "origen": "pidi"
+          "origen": "xd-dark"
         },
         "primaryFixed": {
           "valor": "#EEE5DC",
@@ -563,31 +564,31 @@
         },
         "surfaceDim": {
           "valor": "#22222C",
-          "origen": "pidi"
+          "origen": "xd-dark"
         },
         "surfaceContainerLowest": {
-          "valor": "#1E1E28",
-          "origen": "derivado"
+          "valor": "#22222C",
+          "origen": "xd-dark"
         },
         "surfaceContainerLow": {
-          "valor": "#2A2A35",
-          "origen": "derivado"
+          "valor": "#1D1B1A",
+          "origen": "xd-dark"
         },
         "surfaceContainer": {
-          "valor": "#2F2F39",
-          "origen": "derivado"
+          "valor": "#221F1E",
+          "origen": "xd-dark"
         },
         "surfaceContainerHigh": {
-          "valor": "#3A3A44",
-          "origen": "derivado"
+          "valor": "#2C2928",
+          "origen": "xd-dark"
         },
         "surfaceContainerHighest": {
-          "valor": "#454550",
-          "origen": "derivado"
+          "valor": "#373433",
+          "origen": "xd-dark"
         },
         "surfaceBright": {
-          "valor": "#4A4955",
-          "origen": "derivado"
+          "valor": "#3B3938",
+          "origen": "xd-dark"
         }
       }
     },
@@ -688,60 +689,60 @@
       },
       "dark": {
         "bordeActivo": {
-          "valor": "#DFC2A1",
-          "origen": "derivado"
+          "valor": "#C2A787",
+          "origen": "xd-dark"
         },
         "foco": {
-          "valor": "#F9F6F3",
-          "origen": "pidi"
+          "valor": "#E5E2E0",
+          "origen": "xd-dark"
         },
         "accionHover": {
-          "valor": "#D1B494",
-          "origen": "derivado"
+          "valor": "#C2A787",
+          "origen": "xd-dark"
         },
         "accionPresionada": {
-          "valor": "#C2A787",
-          "origen": "derivado"
+          "valor": "#A78C6D",
+          "origen": "xd-dark"
         },
         "estadoHover": {
-          "valor": "#4C381D",
-          "origen": "derivado"
+          "valor": "#584327",
+          "origen": "xd-dark"
         },
         "estadoPresionado": {
-          "valor": "#654E32",
-          "origen": "derivado"
+          "valor": "#725A3D",
+          "origen": "xd-dark"
         },
         "beigeClaro": {
-          "valor": "#402D12",
-          "origen": "derivado"
+          "valor": "#584327",
+          "origen": "xd-dark"
         },
         "inactivoFondo": {
-          "valor": "#2E2E2E",
-          "origen": "pidi"
+          "valor": "#393942",
+          "origen": "xd-dark"
         },
         "inactivoTexto": {
-          "valor": "#9EA1A3",
-          "origen": "pidi"
+          "valor": "#6C6B70",
+          "origen": "xd-dark"
         },
         "accionTexto": {
-          "valor": "#DFC2A1",
-          "origen": "derivado"
+          "valor": "#C2A787",
+          "origen": "xd-dark"
         },
         "encabezadoApp": {
-          "valor": "#171717",
-          "origen": "pidi"
+          "valor": "#181719",
+          "origen": "xd-dark"
         },
         "sobreEncabezadoApp": {
-          "valor": "#FAFAFA",
-          "origen": "pidi"
+          "valor": "#FFFFFF",
+          "origen": "xd-dark"
         },
         "informativoFondo": {
           "valor": "#0B2A47",
           "origen": "pidi"
         },
         "informativoBorde": {
-          "valor": "#81AAFF",
-          "origen": "derivado"
+          "valor": "#73A9D8",
+          "origen": "xd-dark"
         },
         "informativoTexto": {
           "valor": "#D2E7FF",
@@ -761,7 +762,7 @@
         },
         "onSuccessContainer": {
           "valor": "#E5E2E0",
-          "origen": "derivado"
+          "origen": "xd-dark"
         },
         "alertaFondo": {
           "valor": "#3D3410",

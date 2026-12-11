@@ -18,7 +18,7 @@ from pathlib import Path
 
 from color_lab import hex_to_lab, tone
 
-VERSION = "1.3.1"
+VERSION = "1.4.0"
 
 KEYS = {
     "primary": "#C5A989",
@@ -71,39 +71,47 @@ light = {k: (v, P) for k, v in light_hex.items()}
 # tinte toma el color de la superficie, que equivale a no teñir.
 light["surfaceTint"] = ("#FAFAFA", P)
 
-# ------------------------------------------------------------------ Tema Dark (derivado)
+# ------------------------------------------------------------------ Tema Dark (maestro XD Dark)
+# Desde 1.4.0 el tema oscuro sigue PIDI-M3-Maestro-Dark.xd (v14 · Dark, 10 dic 2026):
+# propuesta de Diseño derivada de las paletas PIDI, pendiente de validación.
 SUPERFICIE_OSCURA = "#22222C"
-L_FONDO = hex_to_lab(SUPERFICIE_OSCURA)[0]
-# Escalera de superficies de M3 relativa al fondo (en M3 el fondo es el tono 6):
-# lowest 4, low 10, container 12, high 17, highest 22, bright 24.
-sup = lambda delta: tone(SUPERFICIE_OSCURA, L_FONDO + delta)  # noqa: E731
+X = "xd-dark"   # origen: maestro XD Dark (propuesta de Diseño)
 
 dark = {
-    "primary": (T("primary", 80), D), "onPrimary": (T("primary", 20), D),
-    "primaryContainer": (T("primary", 30), D), "onPrimaryContainer": (T("primary", 90), D),
-    "secondary": (T("secondary", 80), D), "onSecondary": (T("secondary", 20), D),
+    "primary": ("#DFC2A1", X), "onPrimary": ("#402D12", X),
+    "primaryContainer": ("#584327", X), "onPrimaryContainer": ("#FCDEBC", X),
+    "secondary": ("#C9C5CB", X), "onSecondary": (T("secondary", 20), D),
     "secondaryContainer": (T("secondary", 30), D), "onSecondaryContainer": (T("secondary", 90), D),
     "tertiary": (T("tertiary", 80), D), "onTertiary": (T("tertiary", 20), D),
-    "tertiaryContainer": (T("tertiary", 30), D), "onTertiaryContainer": (T("tertiary", 90), D),
-    "error": (T("error", 80), D), "onError": (T("error", 20), D),
-    "errorContainer": (T("error", 30), D), "onErrorContainer": (T("error", 90), D),
-    "background": (SUPERFICIE_OSCURA, P), "onBackground": (T("neutral", 90), D),
-    "surface": (SUPERFICIE_OSCURA, P), "onSurface": (T("neutral", 90), D),
-    "surfaceVariant": (T("neutralVariant", 30), D), "onSurfaceVariant": (T("neutralVariant", 80), D),
-    "outline": (T("neutralVariant", 60), D), "outlineVariant": (T("neutralVariant", 30), D),
-    "shadow": ("#000000", D), "scrim": ("#000000", D),
-    "inverseSurface": (T("neutral", 90), D), "inverseOnSurface": (T("neutral", 20), D),
-    "inversePrimary": (T("primary", 40), D), "surfaceTint": (SUPERFICIE_OSCURA, P),
+    "tertiaryContainer": ("#4D4540", X), "onTertiaryContainer": (T("tertiary", 90), D),
+    "error": ("#FFB59F", X), "onError": ("#601300", X),
+    "errorContainer": ("#8E1400", X), "onErrorContainer": (T("error", 90), D),
+    "background": (SUPERFICIE_OSCURA, X), "onBackground": ("#E5E2E0", X),
+    "surface": (SUPERFICIE_OSCURA, X), "onSurface": ("#E5E2E0", X),
+    "surfaceVariant": (T("neutralVariant", 30), D), "onSurfaceVariant": ("#BFC8CF", X),
+    "outline": ("#8A9299", X), "outlineVariant": ("#40484E", X),
+    "shadow": ("#000000", X), "scrim": ("#000000", D),
+    "inverseSurface": ("#E5E2E0", X), "inverseOnSurface": ("#32302F", X),
+    "inversePrimary": (T("primary", 40), D), "surfaceTint": (SUPERFICIE_OSCURA, X),
     # Los roles «fixed» son iguales en claro y oscuro.
     **{k: light[k] for k in light if "Fixed" in k},
-    "surfaceDim": (SUPERFICIE_OSCURA, P),
-    "surfaceContainerLowest": (sup(-2), D),
-    "surfaceContainerLow": (sup(4), D),
-    "surfaceContainer": (sup(6), D),
-    "surfaceContainerHigh": (sup(11), D),
-    "surfaceContainerHighest": (sup(16), D),
-    "surfaceBright": (sup(18), D),
+    "surfaceDim": (SUPERFICIE_OSCURA, X),
+    # Superficie de componentes = superficie (#22222C): con #110D0C la etiqueta de los
+    # campos se veía como un recuadro más oscuro (maestro Dark, «Diferencias»).
+    "surfaceContainerLowest": (SUPERFICIE_OSCURA, X),
+    "surfaceContainerLow": ("#1D1B1A", X),
+    "surfaceContainer": ("#221F1E", X),
+    "surfaceContainerHigh": ("#2C2928", X),
+    "surfaceContainerHighest": ("#373433", X),
+    "surfaceBright": ("#3B3938", X),
 }
+
+
+def _mezcla(frente, fondo, alfa):
+    f = [int(frente[i:i + 2], 16) for i in (1, 3, 5)]
+    b = [int(fondo[i:i + 2], 16) for i in (1, 3, 5)]
+    return "#" + "".join(f"{round(x * alfa + y * (1 - alfa)):02X}" for x, y in zip(f, b))
+
 
 # ------------------------------------------------------------------ Colores PIDI sin rol en M3
 # Nombres de las fichas: pidi-borde-activo, pidi-foco, pidi-accion-hover, etc.
@@ -138,26 +146,27 @@ extended = {
         "sobreEmergencia": ("#FFFFFF", P),
     },
     "dark": {
-        "bordeActivo": (T("primary", 80), D),
-        "foco": ("#F9F6F3", P),                 # foco sobre oscuro
-        "accionHover": (T("primary", 75), D),
-        "accionPresionada": (T("primary", 70), D),
-        "estadoHover": (T("primary", 25), D),
-        "estadoPresionado": (T("primary", 35), D),
-        "beigeClaro": (T("primary", 20), D),
-        "inactivoFondo": ("#2E2E2E", P),
-        "inactivoTexto": ("#9EA1A3", P),
-        "accionTexto": (T("primary", 80), D),
-        "encabezadoApp": ("#171717", P),
-        "sobreEncabezadoApp": ("#FAFAFA", P),
+        # Maestro Dark: contenido activo en #C2A787 (tono 70); ni #C5A989 ni #8A7660.
+        "bordeActivo": ("#C2A787", X),
+        "foco": ("#E5E2E0", X),                       # anillo de 2 px #E5E2E0
+        "accionHover": ("#C2A787", X),                # hover sobre primario (tono 70)
+        "accionPresionada": ("#A78C6D", X),           # pulsado sobre primario (tono 60)
+        "estadoHover": ("#584327", X),                # hover sobre superficie (tono 30)
+        "estadoPresionado": ("#725A3D", X),           # pulsado sobre superficie (tono 40)
+        "beigeClaro": ("#584327", X),                 # hover del Outlined = hover sobre superficie
+        # Disabled: contenedor #E5E2E0 al 12 % y contenido al 38 % sobre #22222C.
+        "inactivoFondo": (_mezcla("#E5E2E0", SUPERFICIE_OSCURA, 0.12), X),
+        "inactivoTexto": (_mezcla("#E5E2E0", SUPERFICIE_OSCURA, 0.38), X),
+        "accionTexto": ("#C2A787", X),                # contenido activo (6.9:1)
+        "encabezadoApp": ("#181719", X),              # sin cambio respecto a Light
+        "sobreEncabezadoApp": ("#FFFFFF", X),
         "informativoFondo": ("#0B2A47", P),
-        # #0062B8 da 2.4:1 sobre el fondo oscuro (borde e icono piden 3:1). Revisar con Diseño.
-        "informativoBorde": (tone("#0062B8", 70), D),
+        "informativoBorde": ("#73A9D8", X),           # se aclara para mantener contraste
         "informativoTexto": ("#D2E7FF", P),
         "success": (T("success", 80), D),
         "onSuccess": (T("success", 20), D),
         "successContainer": ("#103A24", P),
-        "onSuccessContainer": (T("neutral", 90), D),
+        "onSuccessContainer": ("#E5E2E0", X),
         "alertaFondo": ("#3D3410", P),
         "alertaBorde": ("#C6A000", P),
         "emergenciaFondo": ("#881200", P),
@@ -203,6 +212,7 @@ tokens = {
     "origenes": {
         "pidi": "Definido por PIDI o por el maestro XD PIDI Material 3.",
         "derivado": "Calculado con las reglas de tono de Material 3 sobre las paletas PIDI. Revisar con Diseño.",
+        "xd-dark": "Definido en el maestro XD Dark (PIDI-M3-Maestro-Dark.xd): propuesta de Diseño, pendiente de validación.",
     },
     "color": {
         "paletas": palettes,

@@ -1,4 +1,4 @@
-// Generado desde tokens/pidi-tokens.json v1.3.1 con tools/generar_temas.py. No editar a mano.
+// Generado desde tokens/pidi-tokens.json v1.4.0 con tools/generar_temas.py. No editar a mano.
 package mx.ine.pidi.theme
 
 import androidx.compose.foundation.shape.RoundedCornerShape
